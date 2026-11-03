@@ -1,43 +1,56 @@
-# Pubblicazione su Netlify: nessuna build, si pubblica la cartella cosi' com'e'.
+# Pubblicazione su Netlify: si pubblica dist/, generata da tools/build.mjs
+# (cd tools && npm install && npm run build). Nessuna build su Netlify.
 [build]
-  publish = "."
+  publish = "dist"
 
-# Gli indirizzi della landing sono quelli di AFAI (stepPath): /societa, /arcieri...
-[[redirects]]
-  from = "/"
-  to = "/00-home.html"
-  status = 200
-  force = true
+# Una pagina per lingua: /societa, /en/societa, /de/societa...
+# Netlify serve /societa da societa.html e /en/ da en/index.html.
 
+# Vecchi indirizzi: redirect permanenti verso i nuovi.
 [[redirects]]
   from = "/home"
-  to = "/00-home.html"
-  status = 200
+  to = "/"
+  status = 301
 
 [[redirects]]
-  from = "/societa"
-  to = "/01-societa.html"
-  status = 200
+  from = "/:lang/home"
+  to = "/:lang/"
+  status = 301
 
 [[redirects]]
-  from = "/arcieri"
-  to = "/02-arcieri.html"
-  status = 200
+  from = "/index.html"
+  to = "/"
+  status = 301
 
 [[redirects]]
-  from = "/tecnici"
-  to = "/05-tecnici.html"
-  status = 200
+  from = "/00-home.html"
+  to = "/"
+  status = 301
 
 [[redirects]]
-  from = "/termini-e-condizioni"
-  to = "/06-termini-e-condizioni.html"
-  status = 200
+  from = "/01-societa.html"
+  to = "/societa"
+  status = 301
 
 [[redirects]]
-  from = "/cookie-policy"
-  to = "/07-cookie-policy.html"
-  status = 200
+  from = "/02-arcieri.html"
+  to = "/arcieri"
+  status = 301
+
+[[redirects]]
+  from = "/05-tecnici.html"
+  to = "/tecnici"
+  status = 301
+
+[[redirects]]
+  from = "/06-termini-e-condizioni.html"
+  to = "/termini-e-condizioni"
+  status = 301
+
+[[redirects]]
+  from = "/07-cookie-policy.html"
+  to = "/cookie-policy"
+  status = 301
 
 # Moduli e Demo non esistono piu': portano al form «Richiedi info».
 [[redirects]]
@@ -50,21 +63,23 @@
   to = "/societa#richiedi-info"
   status = 301
 
-# Pagine fuori uso e file di esportazione AFAI: non pubblici.
 [[redirects]]
   from = "/03-moduli-fuori-uso.html"
   to = "/societa#richiedi-info"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/04-demo-fuori-uso.html"
   to = "/societa#richiedi-info"
   status = 301
-  force = true
 
-[[redirects]]
-  from = "/manifest.json"
-  to = "/404.html"
-  status = 404
-  force = true
+# Cache lunga per immagini e icone, che cambiano di rado.
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

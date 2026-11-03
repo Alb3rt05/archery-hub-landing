@@ -1,0 +1,14 @@
+{
+  "name": "archery-hub-landing-tools",
+  "private": true,
+  "type": "module",
+  "description": "Genera dist/: una pagina statica per lingua, con SEO, dalle pagine sorgente della landing.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:og": "node build.mjs --og"
+  },
+  "dependencies": {
+    "jsdom": "24.1.3",
+    "puppeteer-core": "23.11.1"
+  }
+}
