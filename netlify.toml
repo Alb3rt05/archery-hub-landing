@@ -73,6 +73,27 @@
   to = "/societa#richiedi-info"
   status = 301
 
+# Il gestionale era su archeryhub.it: i suoi vecchi indirizzi portano ad app.archeryhub.it.
+[[redirects]]
+  from = "/login"
+  to = "https://app.archeryhub.it/login"
+  status = 301
+
+[[redirects]]
+  from = "/signup"
+  to = "https://app.archeryhub.it/signup"
+  status = 301
+
+[[redirects]]
+  from = "/signup/*"
+  to = "https://app.archeryhub.it/signup/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "https://app.archeryhub.it/privacy-policy"
+  status = 301
+
 # Cache lunga per immagini e icone, che cambiano di rado.
 [[headers]]
   for = "/og/*"
