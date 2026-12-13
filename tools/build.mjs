@@ -340,6 +340,14 @@ function buildPage(page, lang, src, dict) {
   // form: lingua della richiesta
   const lingua = doc.querySelector('form[name="richiedi-info"] input[name="lingua"]');
   if (lingua) lingua.setAttribute("value", lang);
+  // Netlify registra il form da una sola delle pagine che lo dichiarano e ne usa
+  // le etichette nel pannello: lo dichiara solo la pagina italiana. Le altre lingue
+  // inviano comunque a "richiedi-info" grazie al campo nascosto form-name.
+  if (lang !== "it") {
+    const form = doc.querySelector('form[name="richiedi-info"]');
+    form?.removeAttribute("data-netlify");
+    form?.removeAttribute("netlify-honeypot");
+  }
 
   // selettore lingua statico al posto dello script di traduzione
   doc.querySelector('script[data-ah="i18n"]')?.remove();
